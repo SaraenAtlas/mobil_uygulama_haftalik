@@ -10,6 +10,7 @@ React Native + Expo ile haftalık ders çalışmalarım.
 |---|---|---|---|
 | 1 | Mobil geliştirmeye giriş ve kurulum | `hafta01-ilk-proje` | ✅ |
 | 2 | React Native için JavaScript (ES6+) temelleri | `hafta02-js-temelleri` | ✅ |
+| 3 | Bileşen, JSX ve props | `hafta03-bilesenler` | ✅ |
 
 ## Bir projeyi çalıştırma
 
