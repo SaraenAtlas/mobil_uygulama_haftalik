@@ -1,6 +1,7 @@
 // Açılacak uygulamayı buradan seç:
 // './uygulamalar/SelamEkrani'
 // './uygulamalar/OyuncuKartlari'
-import Uygulama from './uygulamalar/OyuncuKartlari';
+// './uygulamalar/EsyaKartlari'
+import Uygulama from './uygulamalar/EsyaKartlari';
 
 export default Uygulama;
