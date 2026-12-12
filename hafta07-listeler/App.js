@@ -1,5 +1,6 @@
 // Açılacak uygulamayı buradan seç:
 // './uygulamalar/FlatListTemel'
-import Uygulama from './uygulamalar/FlatListTemel';
+// './uygulamalar/DusmanListesi'
+import Uygulama from './uygulamalar/DusmanListesi';
 
 export default Uygulama;
