@@ -2,6 +2,7 @@
 // './uygulamalar/FlatListTemel'
 // './uygulamalar/DusmanListesi'
 // './uygulamalar/EnvanterIzgara'
-import Uygulama from './uygulamalar/EnvanterIzgara';
+// './uygulamalar/MagazaListesi'
+import Uygulama from './uygulamalar/MagazaListesi';
 
 export default Uygulama;
