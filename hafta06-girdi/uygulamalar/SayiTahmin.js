@@ -33,13 +33,29 @@ export default function SayiTahmin() {
         setTahmin('');
     }
 
+    // Bonus — yeni gizli sayı üret, her şeyi sıfırla
+    function yenidenOyna() {
+        setGizli(Math.floor(Math.random() * 100) + 1);
+        setTahmin('');
+        setDeneme(0);
+        setBildi(false);
+        setMesaj('Yeni bir sayı tuttum. Tahmin et!');
+    }
+
     return (
         <View style={styles.ekran}>
             <Text style={styles.baslik}>🎯 Sayı Tahmin</Text>
             <Text style={styles.mesaj}>{mesaj}</Text>
             <Text style={styles.deneme}>Tahmin sayısı: {deneme}</Text>
 
-            {!bildi && (
+            {bildi ? (
+                <Pressable
+                    onPress={yenidenOyna}
+                    style={({ pressed }) => [styles.buton, styles.yenidenButon, pressed && { opacity: 0.7 }]}
+                >
+                    <Text style={styles.butonYazi}>🔄 Yeniden Oyna</Text>
+                </Pressable>
+            ) : (
                 <View>
                     <TextInput
                         value={tahmin}
@@ -75,5 +91,6 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
     buton: { backgroundColor: '#2f6fed', padding: 16, borderRadius: 12, marginTop: 16 },
+    yenidenButon: { backgroundColor: '#22a06b' },
     butonYazi: { color: 'white', fontSize: 18, fontWeight: 'bold', textAlign: 'center' },
 });
