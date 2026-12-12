@@ -3,6 +3,7 @@
 // './uygulamalar/DusmanListesi'
 // './uygulamalar/EnvanterIzgara'
 // './uygulamalar/MagazaListesi'
-import Uygulama from './uygulamalar/MagazaListesi';
+// './uygulamalar/SiralamaTablosu'
+import Uygulama from './uygulamalar/SiralamaTablosu';
 
 export default Uygulama;
