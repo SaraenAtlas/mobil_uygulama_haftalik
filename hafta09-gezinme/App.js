@@ -1,6 +1,7 @@
 // Açılacak uygulamayı buradan seç:
 // './uygulamalar/IlkStack'
 // './uygulamalar/ParamsOrnegi'
-import Uygulama from './uygulamalar/ParamsOrnegi';
+// './uygulamalar/SekmeOrnegi'
+import Uygulama from './uygulamalar/SekmeOrnegi';
 
 export default Uygulama;
