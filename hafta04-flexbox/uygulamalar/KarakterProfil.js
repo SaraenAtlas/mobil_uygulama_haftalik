@@ -1,5 +1,15 @@
 import { StyleSheet, View, Text, Image, ScrollView } from 'react-native';
 
+// İstatistik kutusu: değer ve ad alır
+function StatKutusu({ deger, ad }) {
+    return (
+        <View style={styles.kutu}>
+            <Text style={styles.deger}>{deger}</Text>
+            <Text>{ad}</Text>
+        </View>
+    );
+}
+
 export default function KarakterProfil() {
     return (
         <ScrollView contentContainerStyle={styles.ekran}>
@@ -11,24 +21,12 @@ export default function KarakterProfil() {
             <Text style={styles.isim}>Kahraman Kaan</Text>
             <Text style={styles.sinif}>Seviye 7 · Savaşçı</Text>
 
-            {/* Ortadaki dört kutu: yan yana */}
+            {/* İstatistikler: yan yana */}
             <View style={styles.satir}>
-                <View style={styles.kutu}>
-                    <Text style={styles.deger}>120</Text>
-                    <Text>Can</Text>
-                </View>
-                <View style={styles.kutu}>
-                    <Text style={styles.deger}>45</Text>
-                    <Text>Güç</Text>
-                </View>
-                <View style={styles.kutu}>
-                    <Text style={styles.deger}>30</Text>
-                    <Text>Hız</Text>
-                </View>
-                <View style={styles.kutu}>
-                    <Text style={styles.deger}>60</Text>
-                    <Text>Zeka</Text>
-                </View>
+                <StatKutusu deger={120} ad="Can" />
+                <StatKutusu deger={45} ad="Güç" />
+                <StatKutusu deger={30} ad="Hız" />
+                <StatKutusu deger={60} ad="Zeka" />
             </View>
 
             {/* Alt kısım: açıklama */}
