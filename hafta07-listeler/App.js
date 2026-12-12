@@ -6,6 +6,7 @@
 // './uygulamalar/SiralamaTablosu'
 // './uygulamalar/AranabilirEnvanter'
 // './uygulamalar/GorevListesi'
-import Uygulama from './uygulamalar/GorevListesi';
+// './uygulamalar/OyunMagazasi'
+import Uygulama from './uygulamalar/OyunMagazasi';
 
 export default Uygulama;
