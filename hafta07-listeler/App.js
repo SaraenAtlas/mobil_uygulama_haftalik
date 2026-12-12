@@ -4,6 +4,7 @@
 // './uygulamalar/EnvanterIzgara'
 // './uygulamalar/MagazaListesi'
 // './uygulamalar/SiralamaTablosu'
-import Uygulama from './uygulamalar/SiralamaTablosu';
+// './uygulamalar/AranabilirEnvanter'
+import Uygulama from './uygulamalar/AranabilirEnvanter';
 
 export default Uygulama;
