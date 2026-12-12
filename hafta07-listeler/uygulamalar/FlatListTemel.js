@@ -6,14 +6,19 @@ const oyuncular = Array.from({ length: 1000 }, (_, i) => ({
     isim: `Oyuncu ${i + 1}`,
 }));
 
+// Satır kendi bileşeninde
+function OyuncuSatiri({ sira, isim }) {
+    return <Text style={{ padding: 16, fontSize: 18 }}>{sira}. {isim}</Text>;
+}
+
 export default function FlatListTemel() {
     return (
         <FlatList
             style={{ marginTop: 60 }}
             data={oyuncular}
             keyExtractor={(item) => String(item.id)}
-            renderItem={({ item }) => (
-                <Text style={{ padding: 16, fontSize: 18 }}>{item.isim}</Text>
+            renderItem={({ item, index }) => (
+                <OyuncuSatiri sira={index + 1} isim={item.isim} />
             )}
         />
     );
