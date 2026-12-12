@@ -2,6 +2,7 @@
 // './uygulamalar/KarakterAdi'
 // './uygulamalar/SavasEkrani'
 // './uygulamalar/KarakterFormu'
-import Uygulama from './uygulamalar/KarakterFormu';
+// './uygulamalar/SayiTahmin'
+import Uygulama from './uygulamalar/SayiTahmin';
 
 export default Uygulama;
