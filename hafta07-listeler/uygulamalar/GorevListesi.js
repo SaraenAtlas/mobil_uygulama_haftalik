@@ -10,7 +10,8 @@ export default function GorevListesi() {
         if (yeniGorev.trim() === '') {
             return;
         }
-        const gorev = { id: String(Date.now()), metin: yeniGorev.trim(), tamam: false };
+        // Kendin dene 2 — her görev 10 XP
+        const gorev = { id: String(Date.now()), metin: yeniGorev.trim(), tamam: false, xp: 10 };
         setGorevler([...gorevler, gorev]);
         setYeniGorev('');
     }
@@ -27,12 +28,22 @@ export default function GorevListesi() {
         setGorevler(gorevler.filter((g) => g.id !== id));
     }
 
+    // Kendin dene 1 — Tamam olmayanları tut
+    function tamamlananlariTemizle() {
+        setGorevler(gorevler.filter((g) => !g.tamam));
+    }
+
+    // State değil: her çizimde listeden hesaplanır
+    const tamamlananlar = gorevler.filter((g) => g.tamam);
+    const toplamXp = tamamlananlar.reduce((toplam, g) => toplam + g.xp, 0);
+
     // Adım 4 — Ekran
     return (
         <View style={styles.ekran}>
             <Text style={styles.baslik}>Günlük Görevler</Text>
+            <Text style={styles.xp}>⭐ Toplam XP: {toplamXp}</Text>
             <Text style={styles.sayac}>
-                {gorevler.filter((g) => g.tamam).length} / {gorevler.length} tamamlandı
+                {tamamlananlar.length} / {gorevler.length} tamamlandı
             </Text>
 
             <View style={styles.ekleSatir}>
@@ -48,6 +59,15 @@ export default function GorevListesi() {
                 </Pressable>
             </View>
 
+            {tamamlananlar.length > 0 && (
+                <Pressable
+                    onPress={tamamlananlariTemizle}
+                    style={({ pressed }) => [styles.temizleButon, pressed && { opacity: 0.7 }]}
+                >
+                    <Text style={styles.temizleYazi}>Tamamlananları Temizle</Text>
+                </Pressable>
+            )}
+
             <FlatList
                 data={gorevler}
                 keyExtractor={(item) => item.id}
@@ -58,6 +78,7 @@ export default function GorevListesi() {
                                 {item.tamam ? '✅ ' : '⬜ '}{item.metin}
                             </Text>
                         </Pressable>
+                        <Text style={styles.gorevXp}>+{item.xp} XP</Text>
                         <Pressable onPress={() => sil(item.id)}>
                             <Text style={styles.sil}>Sil</Text>
                         </Pressable>
@@ -73,13 +94,17 @@ export default function GorevListesi() {
 const styles = StyleSheet.create({
     ekran: { flex: 1, backgroundColor: '#f4f6fb', paddingTop: 60, paddingHorizontal: 16 },
     baslik: { fontSize: 26, fontWeight: 'bold' },
+    xp: { color: '#e2a400', fontSize: 16, fontWeight: 'bold', marginTop: 4 },
     sayac: { color: '#2f6fed', fontWeight: 'bold', marginTop: 4, marginBottom: 16 },
     ekleSatir: { flexDirection: 'row', gap: 8, marginBottom: 16 },
     kutu: { flex: 1, backgroundColor: 'white', borderWidth: 1, borderColor: '#ccd3e0', borderRadius: 10, padding: 12 },
     ekleButon: { backgroundColor: '#22a06b', borderRadius: 10, paddingHorizontal: 18, justifyContent: 'center' },
     ekleYazi: { color: 'white', fontWeight: 'bold' },
+    temizleButon: { backgroundColor: '#c9372c', padding: 12, borderRadius: 10, marginBottom: 16 },
+    temizleYazi: { color: 'white', fontWeight: 'bold', textAlign: 'center' },
     gorev: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'white', padding: 14, borderRadius: 10, marginBottom: 8 },
     gorevYazi: { fontSize: 16 },
+    gorevXp: { color: '#e2a400', fontWeight: 'bold', paddingLeft: 12 },
     tamamYazi: { textDecorationLine: 'line-through', color: 'gray' },
     sil: { color: '#c9372c', fontWeight: 'bold', paddingLeft: 12 },
     bos: { textAlign: 'center', color: 'gray', marginTop: 40 },
