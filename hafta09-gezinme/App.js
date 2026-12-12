@@ -5,6 +5,7 @@
 // './uygulamalar/OyunMenusu'
 // './uygulamalar/BolumSecimi'
 // './uygulamalar/SekmeliOyun'
-import Uygulama from './uygulamalar/SekmeliOyun';
+// './uygulamalar/MagazaGezinme'
+import Uygulama from './uygulamalar/MagazaGezinme';
 
 export default Uygulama;
