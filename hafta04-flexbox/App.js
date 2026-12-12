@@ -1,5 +1,6 @@
 // Açılacak uygulamayı buradan seç:
 // './uygulamalar/FlexboxTarifleri'
-import Uygulama from './uygulamalar/FlexboxTarifleri';
+// './uygulamalar/KarakterProfil'
+import Uygulama from './uygulamalar/KarakterProfil';
 
 export default Uygulama;
