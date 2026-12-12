@@ -2,6 +2,7 @@
 // './uygulamalar/IlkStack'
 // './uygulamalar/ParamsOrnegi'
 // './uygulamalar/SekmeOrnegi'
-import Uygulama from './uygulamalar/SekmeOrnegi';
+// './uygulamalar/OyunMenusu'
+import Uygulama from './uygulamalar/OyunMenusu';
 
 export default Uygulama;
