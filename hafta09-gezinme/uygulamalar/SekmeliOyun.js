@@ -83,6 +83,9 @@ const basarimlar = [
     { id: 4, ad: 'Ejder Avcısı', aciklama: 'Son savaşı kazan', kazanildi: false },
 ];
 
+// Kendin dene 2 — rozette görünecek sayı
+const kazanilmayanSayisi = basarimlar.filter((b) => !b.kazanildi).length;
+
 function BasarimlarEkrani() {
     return (
         <FlatList
@@ -150,6 +153,7 @@ export default function SekmeliOyun() {
                     component={BasarimlarEkrani}
                     options={{
                         title: 'Başarımlar',
+                        tabBarBadge: kazanilmayanSayisi,
                         tabBarIcon: ({ color, size }) => <Ionicons name="trophy" size={size} color={color} />,
                     }}
                 />
