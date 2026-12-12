@@ -3,6 +3,7 @@
 // './uygulamalar/ParamsOrnegi'
 // './uygulamalar/SekmeOrnegi'
 // './uygulamalar/OyunMenusu'
-import Uygulama from './uygulamalar/OyunMenusu';
+// './uygulamalar/BolumSecimi'
+import Uygulama from './uygulamalar/BolumSecimi';
 
 export default Uygulama;
