@@ -4,6 +4,7 @@
 // './uygulamalar/SekmeOrnegi'
 // './uygulamalar/OyunMenusu'
 // './uygulamalar/BolumSecimi'
-import Uygulama from './uygulamalar/BolumSecimi';
+// './uygulamalar/SekmeliOyun'
+import Uygulama from './uygulamalar/SekmeliOyun';
 
 export default Uygulama;
