@@ -8,6 +8,7 @@ React Native + Expo ile haftalık ders çalışmalarım.
 
 | Hafta | Konu | Klasör | Durum |
 |---|---|---|---|
+| 1 | Mobil geliştirmeye giriş ve kurulum | `hafta01-ilk-proje` | ✅ |
 
 ## Bir projeyi çalıştırma
 
@@ -17,4 +18,5 @@ npm install
 npx expo start
 ```
 
-Terminaldeki QR kodu telefondaki **Expo Go** ile okut (bilgisayar ve telefon aynı Wi-Fi'da olmalı).
+- **Telefonda:** Terminaldeki QR kodu **Expo Go** ile okut (bilgisayar ve telefon aynı Wi-Fi'da olmalı).
+- **Tarayıcıda:** `npx expo start --web` komutunu kullan.
