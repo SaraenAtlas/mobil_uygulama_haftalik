@@ -44,6 +44,10 @@ function BolumDetayEkrani({ route, navigation }) {
     const { id } = route.params;
     const bolum = bolumler.find((b) => b.id === id);
 
+    // Kendin dene — son bölümdeysek sonraki undefined olur
+    const sonraki = bolumler.find((b) => b.id === id + 1);
+    const sonrakiGosterilsin = sonraki && !sonraki.kilitli;
+
     return (
         <View style={styles.detay}>
             <Text style={styles.detayAd}>{bolum.ad}</Text>
@@ -51,7 +55,18 @@ function BolumDetayEkrani({ route, navigation }) {
             <Text style={styles.detayBilgi}>Zorluk: {'⭐'.repeat(bolum.zorluk)}</Text>
             <Text style={styles.detayBilgi}>Düşman sayısı: {bolum.dusman}</Text>
             <Text style={styles.aciklama}>{bolum.aciklama}</Text>
-            <Pressable style={styles.buton} onPress={() => navigation.goBack()}>
+
+            {sonrakiGosterilsin && (
+                <Pressable
+                    style={[styles.buton, { marginBottom: 10 }]}
+                    onPress={() => navigation.push('BolumDetay', { id: sonraki.id, ad: sonraki.ad })}
+                >
+                    <Text style={styles.butonYazi}>Sonraki Bölüm: {sonraki.ad} →</Text>
+                </Pressable>
+            )}
+
+            {/* Üst üste detaylar açılabildiği için goBack yerine popToTop */}
+            <Pressable style={styles.buton} onPress={() => navigation.popToTop()}>
                 <Text style={styles.butonYazi}>Bölümlere Dön</Text>
             </Pressable>
         </View>
