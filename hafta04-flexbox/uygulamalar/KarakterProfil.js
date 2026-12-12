@@ -5,7 +5,7 @@ export default function KarakterProfil() {
         <ScrollView contentContainerStyle={styles.ekran}>
             {/* Üst kısım: görsel ve isim */}
             <Image
-                source={{ uri: 'https://reactnative.dev/img/tiny_logo.png' }}
+                source={require('../assets/karakter.png')}
                 style={styles.avatar}
             />
             <Text style={styles.isim}>Kahraman Kaan</Text>
