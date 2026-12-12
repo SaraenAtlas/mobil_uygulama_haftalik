@@ -11,7 +11,7 @@ export default function KarakterProfil() {
             <Text style={styles.isim}>Kahraman Kaan</Text>
             <Text style={styles.sinif}>Seviye 7 · Savaşçı</Text>
 
-            {/* Ortadaki üç kutu: yan yana */}
+            {/* Ortadaki dört kutu: yan yana */}
             <View style={styles.satir}>
                 <View style={styles.kutu}>
                     <Text style={styles.deger}>120</Text>
@@ -24,6 +24,10 @@ export default function KarakterProfil() {
                 <View style={styles.kutu}>
                     <Text style={styles.deger}>30</Text>
                     <Text>Hız</Text>
+                </View>
+                <View style={styles.kutu}>
+                    <Text style={styles.deger}>60</Text>
+                    <Text>Zeka</Text>
                 </View>
             </View>
 
