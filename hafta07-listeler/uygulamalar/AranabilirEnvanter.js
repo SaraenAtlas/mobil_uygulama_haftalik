@@ -31,13 +31,21 @@ export default function AranabilirEnvanter() {
         <View style={styles.ekran}>
             <Text style={styles.baslik}>Envanter</Text>
 
-            {/* Adım 3 — Arama kutusu ve tür butonları */}
-            <TextInput
-                value={arama}
-                onChangeText={setArama}
-                placeholder="Eşya ara..."
-                style={styles.arama}
-            />
+            {/* Adım 3 — Arama kutusu, kendin dene 2: × temizle butonu */}
+            <View style={styles.aramaSatir}>
+                <TextInput
+                    value={arama}
+                    onChangeText={setArama}
+                    placeholder="Eşya ara..."
+                    style={styles.arama}
+                />
+                <Pressable
+                    onPress={() => setArama('')}
+                    style={({ pressed }) => [styles.temizle, pressed && { opacity: 0.6 }]}
+                >
+                    <Text style={styles.temizleYazi}>×</Text>
+                </Pressable>
+            </View>
 
             <View style={styles.turlar}>
                 {turler.map((t) => (
@@ -63,6 +71,8 @@ export default function AranabilirEnvanter() {
                         <Text style={styles.kartAd}>{item.ad}</Text>
                         <Text style={styles.kartTur}>{item.tur}</Text>
                         <Text style={styles.kartAdet}>x{item.adet}</Text>
+                        {/* Kendin dene 1 — Son 1 adet uyarısı */}
+                        {item.adet === 1 && <Text style={styles.sonAdet}>Son 1 adet!</Text>}
                     </View>
                 )}
                 ListEmptyComponent={<Text style={styles.bos}>Aradığın eşya bulunamadı.</Text>}
@@ -75,7 +85,17 @@ export default function AranabilirEnvanter() {
 const styles = StyleSheet.create({
     ekran: { flex: 1, backgroundColor: '#14213d', paddingTop: 60, paddingHorizontal: 12 },
     baslik: { fontSize: 26, fontWeight: 'bold', color: 'white', marginBottom: 12 },
-    arama: { backgroundColor: 'white', borderRadius: 10, padding: 12, fontSize: 16 },
+    aramaSatir: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    arama: { flex: 1, backgroundColor: 'white', borderRadius: 10, padding: 12, fontSize: 16 },
+    temizle: {
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        backgroundColor: '#c9372c',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    temizleYazi: { color: 'white', fontSize: 24, fontWeight: 'bold' },
     turlar: { flexDirection: 'row', gap: 8, marginVertical: 12 },
     tur: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 20, borderWidth: 1, borderColor: '#9fb6d4' },
     seciliTur: { backgroundColor: '#e2a400', borderColor: '#e2a400' },
@@ -86,5 +106,6 @@ const styles = StyleSheet.create({
     kartAd: { color: 'white', fontSize: 16, fontWeight: 'bold' },
     kartTur: { color: '#9fb6d4', marginTop: 4 },
     kartAdet: { color: '#e2a400', fontSize: 18, fontWeight: 'bold', marginTop: 8, textAlign: 'right' },
+    sonAdet: { color: '#ff8a80', fontSize: 12, fontWeight: 'bold', marginTop: 4, textAlign: 'right' },
     bos: { color: 'white', textAlign: 'center', marginTop: 40, fontSize: 16 },
 });
