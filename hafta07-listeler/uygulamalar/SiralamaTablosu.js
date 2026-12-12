@@ -24,7 +24,8 @@ function SkorSatiri({ sira, isim, puan }) {
         <View style={[styles.satir, ilkUc && styles.ilkUcSatir]}>
             <Text style={styles.sira}>{ilkUc ? madalyalar[sira - 1] : sira}</Text>
             <Text style={styles.isim}>{isim}</Text>
-            <Text style={styles.puan}>{puan}</Text>
+            {/* Kendin dene 2 — 1000'in altı kırmızı */}
+            <Text style={[styles.puan, puan < 1000 && styles.dusukPuan]}>{puan}</Text>
         </View>
     );
 }
@@ -39,7 +40,26 @@ export default function SiralamaTablosu() {
                 renderItem={({ item, index }) => (
                     <SkorSatiri sira={index + 1} isim={item.isim} puan={item.puan} />
                 )}
-                ListHeaderComponent={<Text style={styles.baslik}>Sezon Sıralaması</Text>}
+                ListHeaderComponent={
+                    <View>
+                        <Text style={styles.baslik}>Sezon Sıralaması</Text>
+                        {/* Kendin dene 1 — İlk üç, yatay kartlar */}
+                        <FlatList
+                            horizontal
+                            showsHorizontalScrollIndicator={false}
+                            style={{ marginBottom: 16 }}
+                            data={siraliOyuncular.slice(0, 3)}
+                            keyExtractor={(item) => String(item.id)}
+                            renderItem={({ item, index }) => (
+                                <View style={styles.podyumKart}>
+                                    <Text style={styles.podyumMadalya}>{madalyalar[index]}</Text>
+                                    <Text style={styles.podyumIsim}>{item.isim}</Text>
+                                    <Text style={styles.podyumPuan}>{item.puan}</Text>
+                                </View>
+                            )}
+                        />
+                    </View>
+                }
                 ItemSeparatorComponent={() => <View style={styles.ayirici} />}
                 ListFooterComponent={
                     <Text style={styles.alt}>Toplam {siraliOyuncular.length} oyuncu</Text>
@@ -58,6 +78,11 @@ const styles = StyleSheet.create({
     sira: { width: 40, fontSize: 18, fontWeight: 'bold' },
     isim: { flex: 1, fontSize: 17 },
     puan: { fontSize: 17, fontWeight: 'bold', color: '#2f6fed' },
+    dusukPuan: { color: '#c9372c' },
     ayirici: { height: 8 },
     alt: { textAlign: 'center', color: 'gray', marginVertical: 16 },
+    podyumKart: { width: 140, backgroundColor: '#1c2b45', borderRadius: 14, padding: 16, marginRight: 10, alignItems: 'center' },
+    podyumMadalya: { fontSize: 36 },
+    podyumIsim: { color: 'white', fontSize: 16, fontWeight: 'bold', marginTop: 6 },
+    podyumPuan: { color: '#ffd166', fontSize: 15, marginTop: 2 },
 });
